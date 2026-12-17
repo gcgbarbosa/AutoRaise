@@ -1,1 +1,1 @@
-# AutoRaise 1.46.2
+# AutoRaise 1.43.9
