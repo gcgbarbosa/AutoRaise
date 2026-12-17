@@ -110,6 +110,12 @@ def item_property(make_property) -> str:
 
 
 @pytest.fixture(scope="session")
+def url_property(make_property) -> str:
+    """The property whose claims hold a URL, and so write ``externallinks`` rows."""
+    return make_property(WikibaseDatatype.URL, "main")
+
+
+@pytest.fixture(scope="session")
 def value_item(wbi) -> str:
     """The item an item-valued claim points at."""
     new_item = wbi.item.new()

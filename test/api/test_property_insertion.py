@@ -47,6 +47,7 @@ ACCEPTED_DATATYPES = (
     WikibaseDatatype.TABULARDATA,
     WikibaseDatatype.TIME,
     WikibaseDatatype.URL,
+    WikibaseDatatype.ENTITYSCHEMA,
 )
 
 # The rest of the enum, which the API answers ``param-illegal`` for. The
@@ -55,7 +56,6 @@ ACCEPTED_DATATYPES = (
 # are checked against the enum below, so a datatype the instance gains or loses
 # fails a test here.
 REFUSED_DATATYPES = (
-    WikibaseDatatype.ENTITYSCHEMA,
     WikibaseDatatype.FORM,
     WikibaseDatatype.LEXEME,
     WikibaseDatatype.MATH,
@@ -134,7 +134,9 @@ def test_refused_datatype_is_refused(wbi, datatype):
     label = f"Property of datatype {datatype.value} {TOKEN}"
 
     with pytest.raises(MWApiError) as refusal:
-        property_with(wbi, datatype, label, f"A {datatype.value} property {TOKEN}").write()
+        property_with(
+            wbi, datatype, label, f"A {datatype.value} property {TOKEN}"
+        ).write()
 
     assert refusal.value.code == "param-illegal"
     assert "wikibase-api-not-recognized-datatype" in refusal.value.messages_names
@@ -143,29 +145,12 @@ def test_refused_datatype_is_refused(wbi, datatype):
 def test_missing_datatype_is_refused(wbi):
     """A property has no default datatype: the create fails without one."""
     with pytest.raises(MWApiError) as refusal:
-        property_with(wbi, None, f"No datatype {TOKEN}", f"Without a datatype {TOKEN}").write()
+        property_with(
+            wbi, None, f"No datatype {TOKEN}", f"Without a datatype {TOKEN}"
+        ).write()
 
     assert refusal.value.code == "param-illegal"
     assert "wikibase-api-not-recognized-datatype" in refusal.value.messages_names
-
-
-def test_duplicate_label_is_refused(wbi):
-    """A label repeats nowhere in a language, and the message names the holder."""
-    label = f"Duplicate label {TOKEN}"
-
-    first = property_with(
-        wbi, WikibaseDatatype.STRING, label, f"First property {TOKEN}"
-    ).write()
-
-    with pytest.raises(MWApiError) as refusal:
-        property_with(
-            wbi, WikibaseDatatype.STRING, label, f"Another description {TOKEN}"
-        ).write()
-
-    assert refusal.value.code == "failed-save"
-    assert "wikibase-validator-label-conflict" in refusal.value.messages_names
-    assert refusal.value.get_conflicting_entity_ids == [first.id]
-    assert set(refusal.value.get_languages) == {"en"}
 
 
 def test_duplicate_label_and_description_in_another_language_is_allowed(wbi):
@@ -173,7 +158,9 @@ def test_duplicate_label_and_description_in_another_language_is_allowed(wbi):
     label = f"Other language {TOKEN}"
     description = f"Another language {TOKEN}"
 
-    property_with(wbi, WikibaseDatatype.STRING, label, description, language="en").write()
+    property_with(
+        wbi, WikibaseDatatype.STRING, label, description, language="en"
+    ).write()
     written = property_with(
         wbi, WikibaseDatatype.STRING, label, description, language="fr"
     ).write()

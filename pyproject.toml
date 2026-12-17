@@ -9,9 +9,11 @@ requires-python = ">=3.12"
 dependencies = [
     "asyncmy>=0.2.15",
     "loguru>=0.7.3",
+    "mysql-replication<1.0",  # the 1.x line returns no row events on MariaDB 10.3
     "pydantic>=2.13.5",
     "pydantic-settings>=2.15.0",
     "pymysql>=1.2.3",
+    "setuptools>=84.2.1",     # the 0.x reader imports distutils, removed in Python 3.12
     "wikibaseintegrator>=0.12.15",
 ]
 
