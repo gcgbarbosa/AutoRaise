@@ -7,7 +7,7 @@ _.file = ".env"
 PYTHONPATH = "src"
 
 [hooks]
-enter = "echo 'Welcome to the AutoRaise project'"
+enter = "echo 'Welcome to the AutoRaiseWikibase project'"
 
 [tasks]
 "lint" = "uv run ruff check src test"
@@ -16,3 +16,10 @@ enter = "echo 'Welcome to the AutoRaise project'"
 # the db one inserts the rows itself instead of going through wbeditentity.
 "test:api" = "uv run pytest test/api"
 "test:db" = "uv run pytest test/sql"
+
+# The wikibase-fast-insert skill is its own repository, pinned here as a submodule:
+# without `skill:init` a clone has an empty .omp/skills/wikibase-fast-insert.
+"skill:init" = "git submodule update --init --recursive .omp/skills/wikibase-fast-insert"
+"skill:status" = "git submodule status .omp/skills/wikibase-fast-insert"
+# Moves the pin to upstream main and stages it, so the next commit records it.
+"skill:update" = "git submodule update --remote --init --checkout .omp/skills/wikibase-fast-insert && git add .omp/skills/wikibase-fast-insert && git submodule status .omp/skills/wikibase-fast-insert"

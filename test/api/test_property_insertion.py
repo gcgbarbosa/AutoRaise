@@ -30,11 +30,12 @@ TOKEN = uuid4().hex[:8]
 PROPERTY_ID = re.compile(r"^P[1-9][0-9]*$")
 
 # What this instance accepts: what its API took when each datatype was tried.
-# ``edtf`` and ``localMedia`` come from the Wikibase EDTF and Wikibase Local
-# Media extensions, which the siteinfo of this stack lists.
+# ``entity-schema`` comes from the EntitySchema extension; ``localMedia`` from
+# Wikibase Local Media. The siteinfo of this stack lists both. The Wikibase EDTF
+# extension is not loaded, so this instance refuses ``edtf``.
 ACCEPTED_DATATYPES = (
     WikibaseDatatype.COMMONSMEDIA,
-    WikibaseDatatype.EDTF,
+    WikibaseDatatype.ENTITYSCHEMA,
     WikibaseDatatype.EXTERNALID,
     WikibaseDatatype.GEOSHAPE,
     WikibaseDatatype.GLOBECOORDINATE,
@@ -50,12 +51,11 @@ ACCEPTED_DATATYPES = (
 )
 
 # The rest of the enum, which the API answers ``param-illegal`` for. The
-# WikibaseLexeme, Math and Score extensions behind the others are not loaded on
-# this stack, and ``entity-schema`` is no property datatype at all. Both tuples
-# are checked against the enum below, so a datatype the instance gains or loses
-# fails a test here.
+# WikibaseLexeme, Math, Score, and EDTF extensions behind these are not loaded on
+# this stack. Both tuples are checked against the enum below, so a datatype the
+# instance gains or loses fails a test here.
 REFUSED_DATATYPES = (
-    WikibaseDatatype.ENTITYSCHEMA,
+    WikibaseDatatype.EDTF,
     WikibaseDatatype.FORM,
     WikibaseDatatype.LEXEME,
     WikibaseDatatype.MATH,

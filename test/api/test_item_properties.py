@@ -26,7 +26,6 @@ ITEM_ID = re.compile(r"^Q[1-9][0-9]*$")
 DATAVALUE_TYPE = {
     WikibaseDatatype.STRING: "string",
     WikibaseDatatype.EXTERNALID: "string",
-    WikibaseDatatype.EDTF: "string",
     WikibaseDatatype.URL: "string",
     WikibaseDatatype.TIME: "time",
     WikibaseDatatype.QUANTITY: "quantity",
@@ -53,7 +52,6 @@ def claim_of(datatype, prop_nr, token, *, value_item, value_property):
         WikibaseDatatype.EXTERNALID: datatypes.ExternalID(
             prop_nr=prop_nr, value=f"external-{token}"
         ),
-        WikibaseDatatype.EDTF: datatypes.EDTF(prop_nr=prop_nr, value="2020-01-01"),
         WikibaseDatatype.URL: datatypes.URL(
             prop_nr=prop_nr, value=f"https://example.org/{token}"
         ),
@@ -84,7 +82,6 @@ def expected_value(datatype, token, *, value_item, value_property):
     return {
         WikibaseDatatype.STRING: f"A string value {token}",
         WikibaseDatatype.EXTERNALID: f"external-{token}",
-        WikibaseDatatype.EDTF: "2020-01-01",
         WikibaseDatatype.URL: f"https://example.org/{token}",
         WikibaseDatatype.TIME: {
             "time": "+2020-01-01T00:00:00Z",
