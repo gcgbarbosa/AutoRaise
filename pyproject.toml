@@ -15,8 +15,6 @@ dependencies = [
     "wikibaseintegrator>=0.12.15",
 ]
 
-[project.scripts]
-arw = "arw.main:app"
 
 [build-system]
 requires = ["hatchling"]
